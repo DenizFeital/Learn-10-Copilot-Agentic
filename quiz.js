@@ -4,18 +4,24 @@ const loadingElement = document.getElementById("loading");
 const quizElement = document.getElementById("quiz");
 const resultsElement = document.getElementById("results");
 const errorElement = document.getElementById("error");
+const quizTitleElement = document.getElementById("quiz-title");
 const progressElement = document.getElementById("progress");
 const questionElement = document.getElementById("question");
 const answersElement = document.getElementById("answers");
 const feedbackElement = document.getElementById("feedback");
 const nextButton = document.getElementById("next");
 const playAgainButton = document.getElementById("play-again");
+const playBonusButton = document.getElementById("play-bonus");
+const bonusErrorElement = document.getElementById("bonus-error");
+const scoreLabelElement = document.getElementById("score-label");
 const scoreElement = document.getElementById("score");
 const scoreMessageElement = document.getElementById("score-message");
 
+let mainQuestions = [];
 let questions = [];
 let currentQuestion = 0;
 let score = 0;
+let isBonus = false;
 
 function shuffle(items) {
   const shuffled = [...items];
@@ -40,7 +46,7 @@ async function loadQuestions() {
       throw new Error("questions.json must contain an array of 10 questions");
     }
 
-    questions = shuffle(data);
+    mainQuestions = data;
   } catch (error) {
     console.error(error);
     loadingElement.hidden = true;
@@ -99,8 +105,15 @@ function showResults() {
   resultsElement.hidden = false;
   progressElement.textContent = "Complete";
   scoreElement.textContent = `${score} / ${questions.length}`;
+  scoreLabelElement.textContent = isBonus ? "Seahawks bonus score" : "Final score";
+  playBonusButton.hidden = isBonus;
+  bonusErrorElement.hidden = true;
 
-  if (score === questions.length) {
+  if (isBonus) {
+    scoreMessageElement.textContent = score === questions.length
+      ? "Perfect score! Go Seahawks!"
+      : "Thanks for playing the Seahawks bonus round!";
+  } else if (score === questions.length) {
     scoreMessageElement.textContent = "Perfect score! You're an NFL legend.";
   } else if (score >= 8) {
     scoreMessageElement.textContent = "Excellent! You know your NFL history.";
@@ -112,9 +125,16 @@ function showResults() {
 }
 
 function startQuiz() {
+  isBonus = false;
+  questions = mainQuestions;
+  startRound();
+}
+
+function startRound() {
   currentQuestion = 0;
   score = 0;
   questions = shuffle(questions);
+  quizTitleElement.textContent = isBonus ? "Seahawks bonus round" : "Test your football IQ";
   resultsElement.hidden = true;
   quizElement.hidden = false;
   loadingElement.hidden = true;
@@ -132,10 +152,37 @@ nextButton.addEventListener("click", () => {
 });
 
 playAgainButton.addEventListener("click", startQuiz);
+playBonusButton.addEventListener("click", async () => {
+  playBonusButton.disabled = true;
+  playAgainButton.disabled = true;
+  bonusErrorElement.hidden = true;
+  try {
+    const response = await fetch("bonus-questions.json");
+    if (!response.ok) {
+      throw new Error(`Could not load bonus-questions.json (${response.status})`);
+    }
+
+    const data = await response.json();
+    if (!Array.isArray(data) || data.length !== 3) {
+      throw new Error("bonus-questions.json must contain an array of 3 questions");
+    }
+
+    isBonus = true;
+    questions = data;
+    startRound();
+  } catch (error) {
+    console.error(error);
+    bonusErrorElement.textContent = "Bonus questions could not be loaded. Please try again.";
+    bonusErrorElement.hidden = false;
+  } finally {
+    playBonusButton.disabled = false;
+    playAgainButton.disabled = false;
+  }
+});
 
 async function init() {
   await loadQuestions();
-  if (questions.length === 10) {
+  if (mainQuestions.length === 10) {
     startQuiz();
   }
 }

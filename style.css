@@ -185,6 +185,10 @@ h1 {
   margin: 0 auto;
 }
 
+.results #play-bonus {
+  margin-top: 12px;
+}
+
 .trophy {
   font-size: 3.5rem;
   margin-bottom: 12px;
