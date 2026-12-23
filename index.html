@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NFL Trivia Quiz</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="quiz-shell">
+      <section class="quiz-card" aria-live="polite">
+        <header class="quiz-header">
+          <div>
+            <p class="eyebrow">NFL Trivia</p>
+            <h1>Test your football IQ</h1>
+          </div>
+          <div id="progress" class="progress" aria-label="Quiz progress">Loading...</div>
+        </header>
+
+        <div id="loading" class="loading" role="status">
+          <div class="football" aria-hidden="true"></div>
+          <p>Loading questions...</p>
+        </div>
+
+        <div id="quiz" hidden>
+          <h2 id="question" class="question"></h2>
+          <div id="answers" class="answers"></div>
+          <p id="feedback" class="feedback" aria-live="assertive"></p>
+          <button id="next" class="primary-button" type="button" hidden>Next question</button>
+        </div>
+
+        <div id="results" class="results" hidden>
+          <div class="trophy" aria-hidden="true">🏈</div>
+          <p class="eyebrow">Final score</p>
+          <h2 id="score"></h2>
+          <p id="score-message"></p>
+          <button id="play-again" class="primary-button" type="button">Play again</button>
+        </div>
+
+        <div id="error" class="error" role="alert" hidden>
+          <h2>Questions could not be loaded</h2>
+          <p>Open this page through a local web server, or make sure <strong>questions.json</strong> is beside <strong>index.html</strong>.</p>
+        </div>
+      </section>
+    </main>
+    <script src="quiz.js"></script>
+  </body>
+</html>
