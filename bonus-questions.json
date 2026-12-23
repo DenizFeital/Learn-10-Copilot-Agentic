@@ -1,0 +1,17 @@
+[
+  {
+    "question": "Which team did the Seahawks beat in Super Bowl LX (Feb 8, 2026)?",
+    "options": ["New England Patriots", "Denver Broncos", "Kansas City Chiefs", "Buffalo Bills"],
+    "answer": "New England Patriots"
+  },
+  {
+    "question": "Who was the MVP of Super Bowl LX?",
+    "options": ["Kenneth Walker III", "Sam Darnold", "Devon Witherspoon", "Jaxon Smith-Njigba"],
+    "answer": "Kenneth Walker III"
+  },
+  {
+    "question": "The Seahawks won their first Super Bowl (XLVIII) during which defensive era?",
+    "options": ["Legion of Boom", "Dark Side", "Steel Curtain", "Doomsday Defense"],
+    "answer": "Legion of Boom"
+  }
+]
