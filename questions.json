@@ -1,0 +1,52 @@
+[
+  {
+    "question": "Which team won the first Super Bowl?",
+    "options": ["Green Bay Packers", "Kansas City Chiefs", "Dallas Cowboys", "New York Giants"],
+    "answer": "Green Bay Packers"
+  },
+  {
+    "question": "Who holds the NFL record for the most career passing touchdowns?",
+    "options": ["Tom Brady", "Peyton Manning", "Brett Favre", "Aaron Rodgers"],
+    "answer": "Tom Brady"
+  },
+  {
+    "question": "Which city hosted the first NFL game played in 1920?",
+    "options": ["Dayton", "Canton", "Chicago", "Green Bay"],
+    "answer": "Dayton"
+  },
+  {
+    "question": "How many Super Bowl titles did the 1970s Pittsburgh Steelers win?",
+    "options": ["Four", "Three", "Two", "Five"],
+    "answer": "Four"
+  },
+  {
+    "question": "Which quarterback was nicknamed \"Broadway Joe\"?",
+    "options": ["Joe Namath", "Joe Montana", "Joe Burrow", "Joe Theismann"],
+    "answer": "Joe Namath"
+  },
+  {
+    "question": "The Miami Dolphins completed the NFL's only perfect season in which year?",
+    "options": ["1972", "1984", "1969", "1978"],
+    "answer": "1972"
+  },
+  {
+    "question": "Which NFL franchise has the most league championships, including pre-Super Bowl titles?",
+    "options": ["Green Bay Packers", "Chicago Bears", "New England Patriots", "Pittsburgh Steelers"],
+    "answer": "Green Bay Packers"
+  },
+  {
+    "question": "Who became the NFL's first African American head coach to win a Super Bowl?",
+    "options": ["Tony Dungy", "Mike Tomlin", "Dennis Green", "Art Shell"],
+    "answer": "Tony Dungy"
+  },
+  {
+    "question": "Which team lost the infamous 28-3 Super Bowl lead?",
+    "options": ["Atlanta Falcons", "Seattle Seahawks", "San Francisco 49ers", "Carolina Panthers"],
+    "answer": "Atlanta Falcons"
+  },
+  {
+    "question": "What trophy is awarded to the winner of the Super Bowl?",
+    "options": ["Vince Lombardi Trophy", "George Halas Trophy", "Walter Payton Trophy", "The Heisman Trophy"],
+    "answer": "Vince Lombardi Trophy"
+  }
+]
