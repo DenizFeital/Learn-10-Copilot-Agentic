@@ -1,0 +1,6 @@
+# Default owner for everything
+*                     @DenizFeital
+
+# High-risk areas (specific rules go last so they win)
+/.github/workflows/   @DenizFeital
+/.github/CODEOWNERS   @DenizFeital
