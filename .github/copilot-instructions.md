@@ -12,5 +12,4 @@
   - Only implement after a human comments "@copilot plan approved, implement".
 
 ## General rules
-- Never modify or delete `1.txt`.
 - Plain HTML, CSS and JavaScript only; no frameworks or build step.
